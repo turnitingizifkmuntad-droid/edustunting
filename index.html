@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Edukasi Interaktif: Stunting - Versi Gambar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(to right, #e0f7fa, #b3e5fc); font-family: 'Arial', sans-serif; }
+    .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+    .modal-content { background-color: white; margin: auto; padding: 20px; border-radius: 10px; width: 80%; max-width: 500px; position: relative; animation: fadeIn 0.5s ease-in-out; }
+    .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+    .close:hover { color: black; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .image-card { cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .image-card:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4">
+  <header class="text-center bg-white rounded-lg shadow-lg p-6 mb-8 w-full max-w-4xl">
+    <h1 class="text-3xl font-bold text-blue-800 mb-2">Aplikasi Edukasi Interaktif: Stunting</h1>
+    <p class="text-gray-600">Klik gambar untuk informasi lebih detail dan uji pengetahuanmu!</p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-4xl">
+    <!-- Card: Apa itu Stunting -->
+    <div class="image-card bg-white rounded-lg shadow-lg overflow-hidden" onclick="openModal('stunting-def')">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/62e1a861-ebfa-482e-9799-5a64009c4c66.png" alt="Ilustrasi anak dengan tinggi badan di bawah standar,duduk di ruangan rumah sederhana dengan batang tinggi sebagai tolok ukur,gambar kartun edukasi tentang gagal tumbuh akibat malnutréléangs,gambar anak prasekolah dengan ekspresi sedih dihadapkan jika kesehatan,dengan pohon kecil melambangkan pertumbuhan terhenti karena kurang nutrisi,warnakulit brownish,lingkungan pedesaan dengan sawah dan pohon kelapa sebagai latar belakang,style grafik medis ilustratif dengan ikon stunting seperti anak kecil dengan tubuh pendek dan kepala besar,warna dominan biru dan hijau untuk konteks edukasi,komposisi tengah fokus pada anak dengan grafik tinggi badan anak normal vs stunted di sisi kanan,detail tekstur kain tradisional,kualitas tinggi resolusi untuk edukasi kesehatan anak" class="w-full h-48 object-cover" />
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Apa itu Stunting?</h3>
+        <p class="text-sm text-gray-600">Klik untuk detail lengkap tentang definisi stunting.</p>
+      </div>
+    </div>
+
+    <!-- Card: Penyebab Stunting -->
+    <div class="image-card bg-white rounded-lg shadow-lg overflow-hidden" onclick="openModal('stunting-causes')">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ee56bae6-cb78-4c9a-a1a3-42a46d7224ab.png" alt="Ilustrasi penyebab stunting seperti mangkuk makanan kosong akibat kelaparan,kuman dan infeksi seperti virus influenza di udara,air bersih yang kotor dengan lumpur dan bakteri,ibu hamil kurang nutrisi dengan sayuran layu dan protein rendah,gambar kartun edukasi kesehatan anak tentang risiko malnutrisi kronis,anak dengan perut membuncit karena gizi buruk,latar belakang klinik kesehatan pedesaan dengan tenaga medis menunjukkan grafik penyebab,style ilustratif medis dengan ikon hamburger untuk protein awal shortage,warna dominan oranye dan kuning untuk ingatkan perhatian,komposisi sisi kiri makanan buruk,sisi kanan sanitasi buruk,detail elektronik seperti tinimbang anak dengan risiko infeksi,tertata dalam diagram alur penyebab,stunting sebagai puncak,tinggi resolusi untuk presentasi edukasi" class="w-full h-48 object-cover" />
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Penyebab Stunting</h3>
+        <p class="text-sm text-gray-600">Klik untuk mempelajari faktor-faktor penyebabnya.</p>
+      </div>
+    </div>
+
+    <!-- Card: Dampak Stunting -->
+    <div class="image-card bg-white rounded-lg shadow-lg overflow-hidden" onclick="openModal('stunting-impacts')">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e309a94f-7cf4-4ff0-a99c-e9e46b734ffa.png" alt="Ilustrasi dampak stunting pada anak seperti otak kecil dengan fungsi terbatas,anak di sekolah dengan nilai buruk karena masalah kognitif,dewasa dengan penyakit jantung karena stunting di masa kecil,gambar kartun edukasi tentang kekurangan gizi jangka panjang,anak dengan tinggi pendek berdiri di antara teman-teman yang lebih tinggi,latar belakang Laboratorium ilmu saraf dengan model otak,gambar grafik peningkatan risiko diabetes atau hipertensi,style medis ilustratif dengan ikon medali emas untuk prestasi tak tercapai,warna dominan merah dan pink untuk peringatan serius,komposisi tengah anak terpengaruh,stunting di masa kecil ke masa dewasa,detail elektrik seperti otak dengan neuron rusak,kualitas tinggi resolusi untuk kampanye kesehatan anak" class="w-full h-48 object-cover" />
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Dampak Stunting</h3>
+        <p class="text-sm text-gray-600">Klik untuk memahami efek jangka panjangnya.</p>
+      </div>
+    </div>
+
+    <!-- Card: Pencegahan Stunting -->
+    <div class="image-card bg-white rounded-lg shadow-lg overflow-hidden" onclick="openModal('stunting-prevention')">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b5284c39-475b-413e-b858-4ec0c1bfd56c.png" alt="Ilustrasi pencegahan stunting seperti ibu memberi makan anak dengan sayuran segar dan protein tinggi,minum air bersih dari sumur baru,keluarga membersihkan lingkungan sanitasi baik,gambar kartun edukasi tentang nutrisi dan kesehatan anak,anak sehat dengan tinggi normal bermain di taman,latar belakang rumah bersih pedesaan dengan sayuran organik,ibn memberikan vitamin tablet kepada ibu hamil,gambara pdocumentasi kampanye pemerintah tentang  pegemakan stunting,style ilustratif positif dengan ikon daun hijau untuk nutrisi,warna dominan hijau dan ungu untuk kesuksesan,komposisi kiri masalah lama,kanan solusi baru,detail plastik seperrti sambalooku mom washing hands dengan sabun,terstruktur sebagai langkah-langkah pencegahan,kualitas tinggi resolusi untuk motivasi edukasi" class="w-full h-48 object-cover" />
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Pencegahan Stunting</h3>
+        <p class="text-sm text-gray-600">Klik untuk tips pencegahan efektif.</p>
+      </div>
+    </div>
+
+    <!-- Card: Kuis Interaktif -->
+    <div class="image-card bg-white rounded-lg shadow-lg overflow-hidden" onclick="openModal('quiz')">
+      <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad4b83ec-02a4-4135-baf2-9be1e13a45b6.png" alt="Ilustrasi kuis edukasi stunting seperti balon pertanyaan dengan jawaban benar,salah,false true,kid excited mengangkat tangan untuk menjafb alat soal,gambar kartun humorous tentang pembelajaran anak tentang gizi,latar belakang AR kritas ruang kelas dengan thermometer cinta untuk kesehatan,quiz pop up dengan pilihan a b c d,style kartun interaktif dengan ikon cup sah trophy for correct,colors purple and pink for fun,composition center student answering,q2tilization detailed texture like paper grade,structured as quiz board,stunting themed questions,kualitas tinggi untuk kuis anak" class="w-full h-48 object-cover" />
+      <div class="p-4">
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">Kuis Interaktif</h3>
+        <p class="text-sm text-gray-600">Klik untuk menguji pengetahuanmu!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Details -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modal-content">
+        <!-- Content will be loaded here via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalsContent = {
+      'stunting-def': `
+        <h2 class="text-2xl font-bold text-blue-800 mb-4">Apa itu Stunting?</h2>
+        <p>Stunting adalah kondisi gagal tumbuh pada anak akibat kekurangan gizi kronis sejak dalam kandungan hingga usia 2 tahun. Anak stunted memiliki tinggi badan lebih rendah dari anak seusianya. Ini berdampak pada pertumbuhan fisik dan kognitif.</p>
+      `,
+      'stunting-causes': `
+        <h2 class="text-2xl font-bold text-orange-800 mb-4">Penyebab Stunting</h2>
+        <ul class="list-disc pl-5">
+          <li>Kekurangan asupan gizi utama (protein, vitamin, mineral).</li>
+          <li>Infeksi berulang seperti diare dan ISPA.</li>
+          <li>Kurangnya akses air bersih dan sanitasi.</li>
+          <li>Kurangnya pengetahuan orang tua tentang gizi anak.</li>
+        </ul>
+      `,
+      'stunting-impacts': `
+        <h2 class="text-2xl font-bold text-red-800 mb-4">Dampak Stunting</h2>
+        <ul class="list-disc pl-5">
+          <li>Perkembangan otak terganggu, mempengaruhi kemampuan belajar.</li>
+          <li>Risiko penyakit kronis di masa dewasa seperti diabetes dan hipertensi.</li>
+          <li>Penurunan produktivitas dan potensi maksimal anak.</li>
+        </ul>
+      `,
+      'stunting-prevention': `
+        <h2 class="text-2xl font-bold text-green-800 mb-4">Pencegahan Stunting</h2>
+        <ul class="list-disc pl-5">
+          <li>Jaga nutrisi ibu hamil dan anak usia dini.</li>
+          <li>Pastikan akses air bersih dan sanitasi baik.</li>
+          <li>Rutin cek kesehatan anak dan imunisasi.</li>
+          <li>Edukasi keluarga tentang pola makan seimbang.</li>
+        </ul>
+      `,
+      'quiz': `
+        <h2 class="text-2xl font-bold text-purple-800 mb-4">Kuis Singkat: Uji Pengetahuanmu!</h2>
+        <div id="quiz-container">
+          <!-- Quiz will be loaded here -->
+        </div>
+      `
+    };
+
+    const quizData = [
+      { question: 'Apa itu stunting?', options: ['Gagal tumbuh akibat kurang gizi', 'Obesitas anak', 'Penyakit menular', 'Kondisi sementara'], answer: 0 },
+      { question: 'Penyebab utama stunting?', options: ['Kurang nutrisi dan infeksi', 'Terlalu aktif', 'Lingkungan kota', 'Keturunan'], answer: 0 },
+      { question: 'Dampak stunting?', options: ['Perkembangan otak terganggu', 'Tinggi badan meningkat', 'Tidak ada efek', 'Meningkatkan kekuatan'], answer: 0 }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+
+    function openModal(type) {
+      document.getElementById('modal-content').innerHTML = modalsContent[type];
+      document.getElementById('modal').style.display = 'flex';
+      if (type === 'quiz') loadQuiz();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    function loadQuiz() {
+      if (quizIndex < quizData.length) {
+        const q = quizData[quizIndex];
+        let html = `<p class="mb-4"><strong>${quizIndex + 1}. ${q.question}</strong></p>`;
+        q.options.forEach((opt, i) => {
+          html += `<label class="block mb-2"><input type="radio" name="quiz-opt" value="${i}"> ${opt}</label>`;
+        });
+        html += '<button class="mt-4 px-4 py-2 bg-blue-500 text-white rounded" onclick="checkQuiz()">Jawab</button>';
+        document.getElementById('quiz-container').innerHTML = html;
+      } else {
+        document.getElementById('quiz-container').innerHTML = `<p class="font-bold">Skor: ${quizScore}/${quizData.length}. Bagus! Lanjut Belajar.</p>`;
+      }
+    }
+
+    function checkQuiz() {
+      const selected = document.querySelector('input[name="quiz-opt"]:checked');
+      if (!selected) return;
+      if (parseInt(selected.value) === quizData[quizIndex].answer) quizScore++;
+      quizIndex++;
+      loadQuiz();
+    }
+  </script>
+</body>
+</html>
+</content>
+</create_file>
